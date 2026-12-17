@@ -1,0 +1,133 @@
+NEOVIM CONFIGURATION STRUCTURE
+===============================
+
+nvim/
+├── init.lua                          # Main entry point - orchestrates loading order
+├── README.md                         # Comprehensive documentation
+├── REORGANIZATION.md                 # Migration guide (what changed)
+├── STRUCTURE.txt                     # This file - quick reference
+│
+├── lua/
+│   ├── config/                       # Core Vim configuration
+│   │   ├── options.lua               # Vim settings (tabs, line numbers, search, etc.)
+│   │   ├── autocommands.lua          # Event listeners (highlight yank, treesitter, etc.)
+│   │   ├── theme.lua                 # Colorscheme and highlight groups
+│   │   └── statusline.lua            # Custom statusline configuration
+│   │
+│   ├── plugins/                      # Plugin management and setup
+│   │   ├── specs.lua                 # Plugin list (vim.pack.add)
+│   │   └── setup/                    # Individual plugin configurations
+│   │       ├── blink.lua             # Completion engine setup
+│   │       ├── conform.lua           # Code formatter setup
+│   │       ├── img_clip.lua          # Image paste utility setup
+│   │       ├── mason.lua             # LSP server manager setup
+│   │       ├── mini.lua              # Mini.nvim modules (pairs, icons, ai)
+│   │       ├── render_markdown.lua   # Markdown rendering setup
+│   │       ├── snacks.lua            # Snacks plugin setup
+│   │       ├── telescope.lua         # Fuzzy finder setup
+│   │       └── tree.lua              # File explorer setup
+│   │
+│   ├── keymaps/                      # Keybindings organized by feature
+│   │   ├── init.lua                  # Keymap loader (sets up leader, requires all modules)
+│   │   ├── general.lua               # General editing (paste, delete, navigate)
+│   │   ├── telescope.lua             # Fuzzy finding keymaps
+│   │   ├── explorer.lua              # File explorer keymaps
+│   │   ├── format.lua                # Code formatting keymaps
+│   │   ├── utilities.lua             # Misc utilities (undotree, copilot, hover, diag)
+│   │   ├── images.lua                # Image paste keymaps
+│   │   ├── lsp.lua                   # LSP keymaps (definitions, rename, format)
+│   │   ├── rex.lua                   # Rex pane navigation
+│   │   └── rex_worker.lua            # Rex worker script (helper for pane navigation)
+│   │
+│   └── lsp/                          # Language Server Protocol configuration
+│       ├── init.lua                  # LSP loader
+│       ├── setup.lua                 # LSP handlers, diagnostics, autocommands
+│       └── servers.lua               # LSP server configurations
+│
+│   └── old_config_backup/            # Backup of original files (for reference)
+│       ├── commands.lua
+│       ├── options.lua
+│       ├── extra.lua
+│       ├── keymaps.lua
+│       ├── loadafter.lua
+│       ├── pack.lua
+│       ├── lsp.lua
+│       └── rex_focus_worker.lua
+│
+└── [plugin cache directories]        # vim.pack adds plugins here
+
+QUICK REFERENCE
+===============
+
+CHANGE          →  EDIT
+─────────────────────────────────────────────────────
+Vim options     →  lua/config/options.lua
+Colors/theme    →  lua/config/theme.lua
+Autocommands    →  lua/config/autocommands.lua
+Statusline      →  lua/config/statusline.lua
+
+Add plugin      →  lua/plugins/specs.lua + create lua/plugins/setup/name.lua
+Config plugin   →  lua/plugins/setup/name.lua
+
+General keys    →  lua/keymaps/general.lua
+Telescope keys  →  lua/keymaps/telescope.lua
+Explorer keys   →  lua/keymaps/explorer.lua
+Format keys     →  lua/keymaps/format.lua
+Utility keys    →  lua/keymaps/utilities.lua
+LSP keys        →  lua/keymaps/lsp.lua
+Image keys      →  lua/keymaps/images.lua
+
+LSP servers     →  lua/lsp/servers.lua
+LSP behavior    →  lua/lsp/setup.lua
+
+LOAD ORDER (from init.lua)
+==========================
+
+1. Core config     → config/options.lua
+                   → config/statusline.lua
+                   → config/autocommands.lua
+
+2. Plugins         → plugins/specs.lua (adds plugins)
+                   → plugins/setup/*.lua (configures each)
+
+3. Theme           → config/theme.lua (needs plugins loaded first)
+
+4. Keymaps         → keymaps/init.lua (loads all keymap files)
+
+5. LSP             → lsp/init.lua (loads servers and setup)
+
+6. Rex helper      → keymaps/rex.lua (if REX_BLOCK env var set)
+
+FINDING THINGS
+==============
+
+Want to...                     Go to...
+─────────────────────────────────────────────────────
+Turn off line numbers          lua/config/options.lua (search "nu")
+Change indentation size        lua/config/options.lua (search "tabstop")
+Change color scheme            lua/config/theme.lua (line 5)
+Add line highlighting on yank  lua/config/autocommands.lua
+Toggle undotree                lua/keymaps/utilities.lua
+Find files                     lua/keymaps/telescope.lua
+Toggle file explorer           lua/keymaps/explorer.lua
+Format code                    lua/keymaps/format.lua
+Go to definition               lua/keymaps/lsp.lua
+Rename variable                lua/keymaps/lsp.lua
+Configure python LSP           lua/lsp/servers.lua (search "pyright")
+Configure rust LSP             lua/lsp/servers.lua (search "rust_analyzer")
+Add blink completion setting   lua/plugins/setup/blink.lua
+Configure telescope            lua/plugins/setup/telescope.lua
+Customize statusline           lua/config/statusline.lua
+
+TIPS
+====
+
+• Each file is focused and self-contained - modify independently
+• Files are well-commented - read them to understand what they do
+• Search for "setup(" or "require(" to find configuration points
+• Use `:luafile %` to reload current file while editing
+• Use `:restart` to reload entire config
+• Use `:PackAdd user/repo` to add plugins from command line
+• Use `:PackUpdate [name]` to update plugins
+• Keep old_config_backup folder - useful for reference
+
