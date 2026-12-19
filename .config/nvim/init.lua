@@ -4,6 +4,7 @@
 require("config.options")
 require("config.statusline")
 require("config.autocommands")
+require("config.zig")
 
 -- Plugins (must load before theme to have colorscheme available)
 require("plugins.specs")

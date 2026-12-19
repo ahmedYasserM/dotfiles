@@ -2,7 +2,7 @@
 require("copilot").setup({
   suggestion = {
     enabled = true,
-    auto_trigger = true,
+    auto_trigger = false,
     debounce = 75,
     keymap = {
       accept = false,  -- We'll use custom keymap
@@ -26,6 +26,7 @@ require("copilot").setup({
   },
   filetypes = {
     yaml = false,
+    markdown = true,
     hcl = false,
     properties = false,
     gitcommit = false,

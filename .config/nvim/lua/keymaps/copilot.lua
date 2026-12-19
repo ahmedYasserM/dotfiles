@@ -28,7 +28,9 @@ vim.keymap.set("i", "<C-]>", function()
 end, { desc = "Dismiss Copilot suggestion" })
 
 -- Toggle Copilot
-vim.keymap.set("n", "<leader>cc", "<cmd>Copilot toggle<cr>", { desc = "Toggle Copilot" })
+vim.keymap.set("n", "<leader>cc", function()
+  require("copilot.suggestion").toggle_auto_trigger()
+end, { desc = "Toggle Copilot" })
 
 -- Open Copilot panel
 vim.keymap.set("n", "<leader>cp", "<cmd>Copilot panel<cr>", { desc = "Copilot panel" })
