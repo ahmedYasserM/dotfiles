@@ -10,12 +10,13 @@ _G.winbar_file = function()
     return ""
   end
   local name = vim.fn.fnamemodify(path, ":t"):gsub("%%", "%%%%")
+  local mod = vim.bo[bufnr].modified and " %#StatusLineModified#●%*" or ""
   local ok, icons = pcall(require, "mini.icons")
   if not ok then
-    return "%=" .. name .. " "
+    return "%=" .. name .. mod .. " "
   end
   local icon, hl = icons.get("file", path)
-  return "%=%#" .. hl .. "#" .. icon .. " " .. name .. "%* "
+  return "%=%#" .. hl .. "#" .. icon .. " " .. name .. "%*" .. mod .. " "
 end
 
 -- Minimal statusline configuration
