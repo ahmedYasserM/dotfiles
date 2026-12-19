@@ -1,9 +1,8 @@
--- Entry point for Neovim configuration
-require("vim._core.ui2").enable({})
+-- require("vim._core.ui2").enable({})
 
 -- Core configuration
 require("config.options")
--- require("config.statusline")
+require("config.statusline")
 require("config.autocommands")
 
 -- Plugins (must load before theme to have colorscheme available)

@@ -1,3 +1,23 @@
+-- Winbar: colored filetype icon + file name, top right
+_G.winbar_file = function()
+  local winid = vim.g.statusline_winid
+  if not winid or not vim.api.nvim_win_is_valid(winid) then
+    winid = vim.api.nvim_get_current_win()
+  end
+  local bufnr = vim.api.nvim_win_get_buf(winid)
+  local path = vim.api.nvim_buf_get_name(bufnr)
+  if path == "" or vim.bo[bufnr].buftype ~= "" then
+    return ""
+  end
+  local name = vim.fn.fnamemodify(path, ":t"):gsub("%%", "%%%%")
+  local ok, icons = pcall(require, "mini.icons")
+  if not ok then
+    return "%=" .. name .. " "
+  end
+  local icon, hl = icons.get("file", path)
+  return "%=%#" .. hl .. "#" .. icon .. " " .. name .. "%* "
+end
+
 -- Minimal statusline configuration
 local modes = {
   n = { "NORMAL", "Normal" },
@@ -67,5 +87,5 @@ _G.minimal_statusline = function()
   return left .. "%=" .. table.concat(right, "  ")
 end
 
-vim.o.winbar = ""
+vim.o.winbar = "%!v:lua.winbar_file()"
 vim.o.statusline = "%!v:lua.minimal_statusline()"
