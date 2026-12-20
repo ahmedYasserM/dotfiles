@@ -71,9 +71,9 @@ local function setup_telescope_highlights()
     set_bg(group, selection_bg)
   end
 
-  for _, group in ipairs({ "Search", "IncSearch", "CurSearch" }) do
-    vim.api.nvim_set_hl(0, group, { fg = normal_fg, bg = selection_bg })
-  end
+  vim.api.nvim_set_hl(0, "Search", { fg = "#1a1b26", bg = "#e0af68" })
+  vim.api.nvim_set_hl(0, "IncSearch", { fg = "#ffffff", bg = "#f7768e", bold = true, underline = true })
+  vim.api.nvim_set_hl(0, "CurSearch", { fg = "#ffffff", bg = "#f7768e", bold = true, underline = true })
 
   vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = telescope_bg })
   vim.api.nvim_set_hl(0, "TelescopeResultsNormal", { bg = telescope_bg })
